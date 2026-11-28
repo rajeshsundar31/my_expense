@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:my_expense/page/auth/login/login_view_model.dart';
-import 'package:my_expense/page/auth/register/register.dart';
-import 'package:my_expense/page/dashboard/dashboard.dart';
 import 'package:provider/provider.dart';
+import 'package:semippu/page/auth/forgot/forgotpassword.dart';
+import 'package:semippu/page/auth/login/login_view_model.dart';
+import 'package:semippu/page/auth/register/register.dart';
+import 'package:semippu/page/dashboard/dashboard.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -222,8 +223,8 @@ class _LoginPageState extends State<LoginPage> {
                 if (value == null || value.isEmpty) {
                   return 'Enter your password';
                 }
-                if (value.length < 6) {
-                  return 'Password must be at least 6 characters';
+                if (value.length < 8) {
+                  return 'Password must be at least 8 characters';
                 }
                 return null;
               },
@@ -233,7 +234,12 @@ class _LoginPageState extends State<LoginPage> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: () {
-                  // TODO: forgot password flow
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ForgotPasswordPage(),
+                    ),
+                  );
                 },
                 child: const Text('Forgot password?'),
               ),

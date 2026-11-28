@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as https;
-import 'package:my_expense/core/constant/api_base.dart';
-import 'package:my_expense/core/constant/secure_store.dart';
+import 'package:semippu/core/constant/api_base.dart';
+import 'package:semippu/core/constant/secure_store.dart';
 
 class ApiService {
   var client = https.Client();
@@ -54,6 +54,37 @@ class ApiService {
       if (response.statusCode == 200) {
         return decoded is Map<String, dynamic> ? decoded : {'data': decoded};
       }
+    } catch (e) {
+      return e;
+    }
+  }
+
+  Future resetPassword(
+    String endpoint,
+    String body, {
+    bool auth = false,
+  }) async {
+    final url = Uri.parse('${ApiBaseUrl.apiBaseurl}$endpoint');
+
+    const header = {'Content-Type': 'application/json'};
+
+    final payload = jsonEncode({'new_password': body});
+
+    try {
+      final response = await client.put(url, headers: header, body: payload);
+
+      final decoded = jsonDecode(response.body);
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return decoded is Map<String, dynamic> ? decoded : {'data': decoded};
+      }
+
+      String message = 'Something went wrong';
+      if (decoded is Map && decoded['detail'] != null) {
+        final detail = decoded['detail'];
+        message = detail is List ? detail.first['msg'] : detail.toString();
+      }
+      throw Exception(message);
     } catch (e) {
       return e;
     }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:my_expense/page/dashboard/dashboard.dart';
-import 'package:my_expense/page/expense/expense_view_model.dart';
 import 'package:provider/provider.dart';
+import 'package:semippu/page/dashboard/dashboard.dart';
+import 'package:semippu/page/expense/expense_view_model.dart';
 
 class AddExpensePage extends StatefulWidget {
   const AddExpensePage({super.key});

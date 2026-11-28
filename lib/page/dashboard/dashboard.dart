@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:my_expense/core/constant/secure_store.dart';
-import 'package:my_expense/page/auth/login/login.dart';
-import 'package:my_expense/page/dashboard/dashboard_view_model.dart';
-import 'package:my_expense/page/expense/detail_expense.dart';
-import 'package:my_expense/page/expense/expense.dart';
 import 'package:provider/provider.dart';
+import 'package:semippu/component/BottomNav.dart';
+import 'package:semippu/core/constant/secure_store.dart';
+import 'package:semippu/page/auth/login/login.dart';
+import 'package:semippu/page/dashboard/dashboard_view_model.dart';
+import 'package:semippu/page/expense/detail_expense.dart';
+import 'package:semippu/page/expense/expense.dart';
+import 'package:semippu/page/profile/profile.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -14,6 +16,7 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
+  int _index = 0;
   @override
   void initState() {
     super.initState();
@@ -32,7 +35,7 @@ class _DashboardPageState extends State<DashboardPage> {
     return Consumer<DashboardViewModel>(
       builder: (context, value, child) {
         return Scaffold(
-          backgroundColor: const Color(0xFFF4F5FB),
+          backgroundColor: const Color(0xFF1B1B3A),
           body: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,29 +102,63 @@ class _DashboardPageState extends State<DashboardPage> {
               ],
             ),
           ),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () async {
-              final result = await Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AddExpensePage()),
-              );
+          bottomNavigationBar: LiquidGlassNavBar(
+            currentIndex: _index,
+            onTap: (i) async {
+              if (i == 1) {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AddExpensePage()),
+                );
 
-              // Expense added -> reload the list from the API
-              if (result != null && context.mounted) {
-                context.read<DashboardViewModel>().fetchExpenseList();
+                // Expense added -> reload the list from the API
+                if (result != null && context.mounted) {
+                  context.read<DashboardViewModel>().fetchExpenseList();
+                }
+              } else if (i == 2) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Profile()),
+                );
               }
             },
-            backgroundColor: const Color(0xFF3D2C8D),
-            foregroundColor: Colors.white,
-            elevation: 6,
-            icon: const Icon(Icons.add_rounded),
-            label: const Text(
-              'Add Expense',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
+            items: const [
+              LiquidNavItem(
+                icon: Icons.home_outlined,
+                activeIcon: Icons.home_rounded,
+                label: 'Home',
+              ),
+              LiquidNavItem(icon: Icons.add_rounded, label: 'Expense'),
+              LiquidNavItem(
+                icon: Icons.receipt_long_outlined,
+                activeIcon: Icons.receipt_long_rounded,
+                label: 'Transaction',
+              ),
+            ],
           ),
+          // floatingActionButtonLocation:
+          //     FloatingActionButtonLocation.centerFloat,
+          // floatingActionButton: FloatingActionButton.extended(
+          //   onPressed: () async {
+          //     final result = await Navigator.push(
+          //       context,
+          //       MaterialPageRoute(builder: (_) => const AddExpensePage()),
+          //     );
+
+          //     // Expense added -> reload the list from the API
+          //     if (result != null && context.mounted) {
+          //       context.read<DashboardViewModel>().fetchExpenseList();
+          //     }
+          //   },
+          //   backgroundColor: const Color(0xFF3D2C8D),
+          //   foregroundColor: Colors.white,
+          //   elevation: 6,
+          //   icon: const Icon(Icons.add_rounded),
+          //   label: const Text(
+          //     'Add Expense',
+          //     style: TextStyle(fontWeight: FontWeight.w600),
+          //   ),
+          // ),
         );
       },
     );

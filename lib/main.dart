@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:my_expense/page/auth/login/login_view_model.dart';
-import 'package:my_expense/page/auth/register/register_view_model.dart';
-import 'package:my_expense/page/dashboard/dashboard_view_model.dart';
-import 'package:my_expense/page/landing.dart';
 import 'package:provider/provider.dart';
+import 'package:semippu/page/auth/forgot/forgotpasswordviewmodel.dart';
+import 'package:semippu/page/auth/login/login_view_model.dart';
+import 'package:semippu/page/auth/register/register_view_model.dart';
+import 'package:semippu/page/dashboard/dashboard_view_model.dart';
+import 'package:semippu/page/landing.dart';
 
 void main() {
   runApp(
@@ -12,6 +13,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => LoginViewModel()),
         ChangeNotifierProvider(create: (_) => RegisterViewModel()),
         ChangeNotifierProvider(create: (_) => DashboardViewModel()),
+        ChangeNotifierProvider(create: (_) => ForgotPasswordViewModel()),
       ],
       child: const MyApp(),
     ),

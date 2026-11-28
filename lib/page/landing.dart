@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:my_expense/page/auth/login/login.dart';
+import 'package:semippu/page/auth/login/login.dart';
 
 class LandingPage extends StatelessWidget {
   const LandingPage({super.key});

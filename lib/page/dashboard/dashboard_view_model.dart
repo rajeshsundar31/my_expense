@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:my_expense/core/service/api_service.dart';
-import 'package:my_expense/page/expense/detail_expense.dart';
+import 'package:semippu/core/service/api_service.dart';
+import 'package:semippu/page/expense/detail_expense.dart';
 
 class DashboardViewModel extends ChangeNotifier {
   final ApiService _api = ApiService();
@@ -55,7 +55,7 @@ class DashboardViewModel extends ChangeNotifier {
       final response = await _api.getDetails("/username");
       username = response['username'];
     } catch (e) {
-      debugPrint(e as String?);
+      print(e);
     }
     notifyListeners();
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:my_expense/core/constant/secure_store.dart';
-import 'package:my_expense/core/service/api_service.dart';
+import 'package:semippu/core/constant/secure_store.dart';
+import 'package:semippu/core/service/api_service.dart';
 
 class LoginViewModel extends ChangeNotifier {
   final ApiService _api = ApiService();

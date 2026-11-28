@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:my_expense/page/auth/register/register_view_model.dart';
 import 'package:provider/provider.dart';
+import 'package:semippu/page/auth/register/register_view_model.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});

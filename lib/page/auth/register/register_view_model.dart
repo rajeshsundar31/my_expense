@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_expense/core/service/api_service.dart';
+import 'package:semippu/core/service/api_service.dart';
 
 class RegisterViewModel extends ChangeNotifier {
   final ApiService _api = ApiService();
